@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Boulonnerie">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MTS Boulonnerie brides</title>
+<style>
+:root{
+  --bg:#f3f1ec; --card:#ffffff; --ink:#1d2329; --muted:#6b737b; --line:#dcd8cf;
+  --accent:#0f4c81; --accent-ink:#ffffff; --warn:#a15c00; --warn-bg:#fff4e0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.4}
+main{padding:14px;max-width:720px;margin:0 auto 40px;padding-bottom:84px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 6px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);display:flex;justify-content:space-between}
+.card h2 em{font-style:normal;text-transform:none;letter-spacing:0;font-size:15px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.field{margin-bottom:12px}
+select,input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fafaf8;border:1px solid var(--line);
+  border-radius:8px;padding:11px 12px;min-height:46px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+select:disabled{opacity:.5}
+select:focus,input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.unit{position:relative} .unit input{padding-right:56px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--muted)}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.invite{color:var(--muted);font-size:14px;margin-bottom:12px}
+.pctv{color:var(--accent);font-size:15px;margin-left:6px}
+input.slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;min-height:0;padding:0;border:0;border-radius:4px;margin:16px 0 6px;
+  background:linear-gradient(to right,var(--accent) var(--p,30%),var(--line) var(--p,30%))}
+input.slider:focus{outline:none}
+input.slider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+input.slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.hint{font-size:13px;color:var(--accent);background:#e6eef6;border-radius:8px;padding:8px 10px;margin:-4px 0 12px}
+.badges{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+.badge{border-radius:10px;padding:12px;color:#fff;text-align:center}
+.badge small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.7px;opacity:.9}
+.badge strong{display:block;font-size:30px;line-height:1.15;margin-top:4px}
+.badge.main{background:var(--accent)}
+button.badge{display:block;width:100%;border:0;font:inherit;cursor:pointer}
+button.badge:active{filter:brightness(1.12)}
+.badge .edit{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.step{display:flex;gap:8px;align-items:stretch}
+.step button{flex:none;width:52px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;font-size:24px;font-weight:700;cursor:pointer}
+.step .unit{flex:1} .step input{text-align:center;font-size:22px;font-weight:700}
+.lenwarn{color:#b42318;font-size:13px;min-height:18px;margin:-4px 0 8px} .badge.main strong{font-size:36px}
+.badge.qty{background:#3b7fc0} .badge.qty strong{font-size:20px}
+/* tuiles schémas */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.tile{border:1.5px solid var(--line);background:#fafaf8;color:var(--ink);border-radius:10px;padding:6px 4px 5px;display:flex;flex-direction:column;
+  align-items:center;gap:4px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}
+.tile img{width:100%;height:40px;object-fit:contain;background:#fff;border-radius:4px}
+#faces .tile img{height:70px}
+.tile.on{border-color:var(--accent);background:#e6eef6;color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tile:disabled{opacity:.25;cursor:default}
+.desc{font-size:13px;color:var(--muted);margin:2px 0 12px;min-height:18px}
+.quick{display:flex;gap:6px;margin-top:6px}
+.quick button{border:1px solid var(--line);background:#fafaf8;color:var(--ink);border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+.quick button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+table.det{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}
+table.det td{padding:7px 4px;border-bottom:1px solid var(--line)}
+table.det td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+table.det tr.k td{background:#e6eef6;color:var(--accent);font-weight:700}
+.formula{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+details{margin-bottom:10px} summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.assy{width:100%;border-radius:8px;margin-top:8px}
+.btn{display:block;width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:13px;min-height:48px;cursor:pointer;margin-bottom:12px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.add::before{content:"＋ "}
+.actions{display:flex;gap:10px} .actions .btn{flex:1}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(10,20,30,.55);display:flex;align-items:flex-end;justify-content:center}
+.overlay[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 16px;padding-bottom:max(16px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+.sheet h3{margin:0 0 4px;color:var(--accent);font-size:18px}
+.sheet .sum{margin:0 0 14px;color:var(--muted);font-size:14px}
+.sheet .sum b{color:var(--ink)}
+.err{color:#b42318;font-size:13px;min-height:18px;margin:-4px 0 8px}
+#zoom{align-items:center;padding:16px;cursor:zoom-out}
+.zoombox{background:#fff;border-radius:14px;padding:14px;max-width:640px;width:100%;text-align:center}
+.zoombox img{width:100%;max-height:72vh;object-fit:contain;image-rendering:auto}
+.zoombox p{margin:10px 0 2px;font-weight:700;color:var(--accent)}
+.zoombox small{color:var(--muted)}
+.grp{margin-bottom:12px}
+.grp h3{display:flex;justify-content:space-between;margin:0 0 6px;font-size:14px;color:var(--accent);background:#e6eef6;border-radius:8px;padding:7px 10px}
+.item{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.item .l{flex:1;min-width:0;display:block} .item .l>span{display:block} .item .l b{display:block;font-size:16px} .item .l span{font-size:12.5px;color:var(--muted)}
+.item .q{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap} .item .q b{display:block;font-size:17px;color:var(--ink)}
+.item .it-edit{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.item .it-edit:active{background:#f3f1ec}
+.item .pen{color:var(--accent);font-size:13px}
+.item button.del{border:0;background:#f4e3e1;color:#b42318;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#16212b;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90%;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+/* bandeau haut */
+header{position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.18);background:var(--accent);color:#fff;
+  padding:18px 18px 16px;padding-top:max(18px,env(safe-area-inset-top));
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px}
+header h1{margin:0;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:clamp(17px,5.2vw,22px);letter-spacing:.5px}
+header .sub{grid-column:1 / -1;margin:8px 0 0;font-size:13px;opacity:.85}
+.logo{background:#fff;border-radius:10px;padding:4px 8px;box-shadow:0 1px 4px rgba(0,0,0,.2);display:flex;align-items:center}
+.logo img{height:30px;width:auto;display:block}
+button.reset{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);
+  background:linear-gradient(145deg,#2a86d1,#0b3a66);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.reset:active{transform:scale(.92)}
+button.reset svg{transition:transform .5s ease}
+button.reset.spin svg{transform:rotate(-360deg)}
+/* mini-bandeau bas */
+#minibar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#16212b;color:#fff;display:flex;gap:10px;align-items:center;
+  justify-content:center;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.25);
+  transition:transform .3s ease;font-size:14px;cursor:pointer}
+#minibar.hidden{transform:translateY(110%)}
+#minibar .chip{display:flex;align-items:center;gap:8px}
+#minibar .chip span{font-size:11px;text-transform:uppercase;letter-spacing:.6px;opacity:.8}
+#minibar .chip b{border-radius:6px;padding:3px 10px;font-size:16px;min-width:44px;text-align:center}
+#minibar .sep{width:1px;height:22px;background:rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="logo-mts.png" alt="MTS"></div>
+  <h1>BOULONNERIE</h1>
+  <button class="reset" id="reset" type="button" aria-label="Réinitialiser" title="Réinitialiser">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g transform="translate(24,0) scale(-1,1)">
+      <path d="M17.6 6.6A8 8 0 1 0 20 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M20.6 3.2 L20.4 8.6 L15 8.2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    </g></svg>
+  </button>
+  <p class="sub" id="sub">Longueur de vis et tiges filetées · brides EN 1092-1</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Bride <em id="code"></em></h2>
+    <label>Type de bride</label>
+    <div class="tiles" id="types"></div>
+    <div class="desc" id="typeDesc">Choisissez un type de bride.</div>
+    <div id="faceBox" hidden>
+      <label>Face de joint</label>
+      <div class="tiles" id="faces"></div>
+      <div class="desc" id="faceDesc">Choisissez une face de joint.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Caractéristiques</h2>
+    <div class="row">
+      <div class="field"><label for="dn">DN</label><select id="dn"></select></div>
+      <div class="field"><label for="pn">PN</label><select id="pn"></select></div>
+    </div>
+    <div class="field">
+      <label for="joint">Épaisseur du joint</label>
+      <div class="unit"><input id="joint" inputmode="decimal" autocomplete="off" placeholder="ex. 2"><span>mm</span></div>
+      <div class="quick" id="jq"><button data-v="1">1 mm</button><button data-v="1.5">1,5 mm</button><button data-v="2">2 mm</button><button data-v="3">3 mm</button></div>
+    </div>
+    <div class="field">
+      <label for="sand">Robinetterie prise en sandwich <span style="font-weight:400">(clapet, vanne à oreilles lisses…)</span></label>
+      <div class="unit"><input id="sand" inputmode="decimal" autocomplete="off" placeholder="0 = sans"><span>mm</span></div>
+      <div class="hint" id="sandHint" hidden></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Assemblage</h2>
+    <div class="field">
+      <label for="asm">Type d'assemblage</label>
+      <select id="asm">
+        <option value="">— Choisir —</option>
+        <option value="1">Bride / Bride</option>
+        <option value="2">Bride / Autre bride</option>
+        <option value="3">Bride / Bride taraudée</option>
+        <option value="4">Bride / Vanne oreilles taraudées</option>
+      </select>
+    </div>
+    <div id="wBox" hidden>
+      <div class="field"><label for="w" id="wLab">Largeur</label><div class="unit"><input id="w" inputmode="decimal" autocomplete="off"><span>mm</span></div></div>
+      <div class="field" id="pctBox"><label for="pct">Profondeur de vissage <b id="pctVal" class="pctv"></b></label>
+        <input type="range" id="pct" min="10" max="100" step="5" class="slider">
+        <div class="ticks"><span>10 %</span><span>100 %</span></div></div>
+    </div>
+    <div class="hint" id="asmHint" hidden></div>
+    <div class="field">
+      <label for="bolt">Boulonnerie</label>
+      <select id="bolt"></select>
+    </div>
+  </section>
+
+  <section class="card" id="resCard">
+    <h2>Résultat</h2>
+    <div id="out"></div>
+    <button class="btn add" id="addBtn" type="button" disabled>Ajouter à la liste</button>
+    <details><summary>Schéma de principe</summary><img class="assy" id="assy" alt="Assemblage bride / joint / boulonnerie"></details>
+  </section>
+
+  <section class="card" id="listCard">
+    <h2>Liste <em id="listCount"></em></h2>
+    <div id="list"></div>
+    <div class="actions" id="listActions"><button class="btn" id="exportBtn" type="button">Exporter en Excel</button><button class="btn ghost" id="clearBtn" type="button" style="flex:.5">Vider</button></div>
+  </section>
+</main>
+
+<div class="overlay" id="addModal" hidden><div class="sheet">
+  <h3 id="addTitle">Ajouter à la liste</h3><p class="sum" id="addSum"></p>
+  <div class="field"><label for="cat">Catégorie</label><select id="cat"></select></div>
+  <div class="field" id="newCatBox" hidden><label for="newCat">Nouvelle catégorie</label><input id="newCat" autocomplete="off" placeholder="ex. Filtres"></div>
+  <div class="field"><label for="nbAss">Nombre d'assemblages</label><input id="nbAss" inputmode="numeric" autocomplete="off" placeholder="ex. 8"></div>
+  <div class="err" id="addErr"></div>
+  <div class="actions"><button class="btn ghost" id="addCancel" type="button">Annuler</button><button class="btn" id="addOk" type="button">Ajouter</button></div>
+</div></div>
+<div class="overlay" id="lenModal" hidden><div class="sheet">
+  <h3 id="lenTitle">Longueur</h3><p class="sum" id="lenSum"></p>
+  <div class="field"><label for="lenIn">Longueur retenue</label>
+    <div class="step"><button type="button" id="lenMinus" aria-label="moins 5 mm">−</button><div class="unit"><input id="lenIn" inputmode="numeric" autocomplete="off"><span>mm</span></div><button type="button" id="lenPlus" aria-label="plus 5 mm">+</button></div>
+  </div>
+  <div class="lenwarn" id="lenWarn"></div>
+  <div class="actions"><button class="btn ghost" id="lenReset" type="button">Revenir au calcul</button><button class="btn" id="lenOk" type="button">Valider</button></div>
+  <button class="btn ghost" id="lenCancel" type="button" style="border:0;margin:0">Annuler</button>
+</div></div>
+<div class="overlay" id="clearModal" hidden><div class="sheet">
+  <h3>Vider la liste ?</h3><p class="sum">Toutes les lignes seront supprimées.</p>
+  <div class="actions"><button class="btn ghost" id="clearCancel" type="button">Annuler</button><button class="btn" id="clearOk" type="button" style="background:#b42318">Vider</button></div>
+</div></div>
+<div class="overlay" id="resetModal" hidden><div class="sheet">
+  <h3>Réinitialiser</h3><p class="sum" id="resetSum"></p>
+  <div class="actions"><button class="btn ghost" id="resetKeep" type="button">Garder la liste</button><button class="btn" id="resetClear" type="button" style="background:#b42318">Vider la liste</button></div>
+  <button class="btn ghost" id="resetCancel" type="button" style="border:0;margin:0">Annuler</button>
+</div></div>
+<div class="overlay" id="zoom" hidden><div class="zoombox"><img id="zoomImg" alt=""><p id="zoomCap"></p><small>Toucher pour fermer</small></div></div>
+<div id="toast"></div>
+
+<div id="minibar" class="hidden"><div class="chip"><span id="mbLab">Longueur</span><b id="mbVal" style="background:var(--accent)">—</b></div><div class="sep"></div><div class="chip"><span id="mbQty"></span></div></div>
+
+<script src="data.js"></script>
+<script src="boulonnerie.js"></script>
+<script src="xlsx.js"></script>
+<script>
+(function(){
+var B=window.Boulonnerie, D=window.MTS_DATA, $=function(id){return document.getElementById(id)};
+var st,cur=null;
+function fmt(n){return (Math.round(n*100)/100).toString().replace('.',',')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function code(){return st.t&&st.f?st.t+st.f:''}
+
+function init(){
+  st={t:'',f:'',dn:'',pn:'',joint:null,sand:0,asm:0,w:null,pct:30,bolt:0};
+  $('joint').value='';$('sand').value='';$('asm').value='';$('w').value='';
+  render();
+}
+
+function tiles(){
+  $('types').innerHTML=B.TYPES.map(function(t){return '<button class="tile'+(t===st.t?' on':'')+'" data-t="'+t+'"><img alt="" src="'+D.timg[t]+'">'+t+'</button>'}).join('');
+  $('typeDesc').textContent=st.t?'Type '+st.t+' — '+B.TYPE_LIB[st.t]:'Choisissez un type de bride.';
+  $('faceBox').hidden=!st.t;
+  if(!st.t)$('faces').innerHTML='';
+  if(st.t){
+    var ok=B.faces(st.t);
+    $('faces').innerHTML=B.FACES.map(function(f){return '<button class="tile'+(f===st.f?' on':'')+'" data-f="'+f+'"'+(ok.indexOf(f)<0?' disabled':'')+'><img alt="" src="'+D.fimg[f]+'">'+f+'</button>'}).join('');
+    $('faceDesc').textContent=st.f?'Face '+st.f+' — '+B.FACE_LIB[st.f]:'Choisissez une face de joint.';
+  }
+  $('code').textContent=code();
+}
+function lists(){
+  var c=code(), dns=c?B.dns(c):[];
+  if(dns.indexOf(st.dn)<0)st.dn='';
+  $('dn').disabled=!c;
+  $('dn').innerHTML='<option value="">'+(c?'— Choisir —':'Choisir la bride')+'</option>'+dns.map(function(d){return '<option value="'+d+'"'+(d===st.dn?' selected':'')+'>DN '+d+'</option>'}).join('');
+  var pns=st.dn?B.pns(c,st.dn):[];
+  if(pns.indexOf(st.pn)<0)st.pn='';
+  $('pn').disabled=!st.dn;
+  $('pn').innerHTML='<option value="">'+(st.dn?'— Choisir —':'Choisir le DN')+'</option>'+pns.map(function(p){var ok=B.complete(B.row(c,st.dn,p));return '<option value="'+p+'"'+(p===st.pn?' selected':'')+'>'+p.replace('PN','PN ')+(ok?'':' (incomplet)')+'</option>'}).join('');
+  var bl=B.bolts(st.asm);if(bl.length===1)st.bolt=bl[0];else if(bl.indexOf(st.bolt)<0)st.bolt=0;
+  var BL={1:'Vis 8.8 + écrou (ISO 4032)',2:'Tige B7 + 2 écrous 2H (ASTM)',3:'Vis seule (pas métrique)'};
+  $('bolt').disabled=!st.asm;
+  $('bolt').innerHTML=(bl.length>1||!bl.length?'<option value="">'+(st.asm?'— Choisir —':"Choisir l'assemblage")+'</option>':'')+bl.map(function(b){return '<option value="'+b+'"'+(b===st.bolt?' selected':'')+'>'+BL[b]+'</option>'}).join('');
+  $('wBox').hidden=st.asm<2;$('pctBox').hidden=st.asm<3;
+  $('pct').value=st.pct;$('pctVal').textContent=st.pct+' %';$('pct').style.setProperty('--p',((st.pct-10)/90*100)+'%');
+  $('wLab').textContent={2:"Largeur de l'autre bride",3:'Largeur bride taraudée',4:'Largeur de la vanne'}[st.asm]||'Largeur';
+  $('asmHint').hidden=st.asm<3;
+  $('asmHint').textContent=st.asm>=3?'Vis vissée dans '+(st.asm===3?'la bride taraudée':'la vanne')+' sur '+fmt(st.pct||0)+' % de sa largeur, sans écrou.'+(st.asm===4?' Vanne entre deux brides : compter 2 assemblages.':''):'';
+  $('sandHint').hidden=!(st.sand>0);
+  $('sandHint').textContent=st.sand>0?'Robinetterie en sandwich : sa largeur est ajoutée et un 2e joint est compté (2 × '+(st.joint!==null?fmt(st.joint):'…')+' mm).':'';
+  [].forEach.call($('jq').children,function(b){b.classList.toggle('on',st.joint!==null&&+b.dataset.v===st.joint)});
+}
+function result(){
+  var o=$('out'), c=code(), miss=[];
+  if(!st.t)miss.push('le type de bride');else if(!st.f)miss.push('la face de joint');
+  if(!st.dn)miss.push('le DN');if(!st.pn)miss.push('le PN');
+  if(st.joint===null)miss.push("l'épaisseur du joint");if(!st.asm)miss.push("le type d'assemblage");
+  else if(st.asm>=2&&!(st.w>0))miss.push({2:"la largeur de l'autre bride",3:'la largeur de la bride taraudée',4:'la largeur de la vanne'}[st.asm]);
+  if(st.asm>=3&&!(st.pct>0))miss.push('la profondeur de vissage');
+  if(!st.bolt)miss.push('le type de boulonnerie');
+  $('sub').textContent=st.bolt===2?'Tiges ASTM A193 B7 / écrous A194 Gr.2H · brides EN 1092-1':st.bolt===1?'Vis 8.8 / écrous ISO 4032 · brides EN 1092-1':st.bolt===3?'Vis seule à pas métrique · brides EN 1092-1':'Longueur de vis et tiges filetées · brides EN 1092-1';
+  cur=null;$('addBtn').disabled=true;
+  if(miss.length){o.innerHTML='<p class="invite">Renseignez '+miss.join(', ')+'.</p>';minibar(null);return}
+  var r=B.calc({code:c,dn:st.dn,pn:st.pn,joint:st.joint,sandwich:st.sand,asm:st.asm,w:st.w,pct:st.pct,bolt:st.bolt}), tf=st.bolt===2, vs=st.bolt===3;
+  if(r.err){o.innerHTML='<div class="note">⚠ '+esc(r.err)+'<br>Bride '+c+' · DN '+st.dn+' · '+st.pn+'</div>';minibar(null);return}
+  var sig=[c,st.dn,st.pn,st.joint,st.sand,st.asm,st.w,st.pct,st.bolt].join('|');
+  if(sig!==st.sig){st.sig=sig;st.Lman=null}
+  r.Lcalc=r.L;r.manual=!!st.Lman&&st.Lman!==r.L;
+  if(r.manual){r.L=st.Lman;r.label=r.vis+'×'+r.L+(tf?' + 2E':'')}
+  var qty=tf?r.nb+' tiges filetées · '+2*r.nb+' écrous':vs?r.nb+' vis (sans écrou)':r.nb+' vis · '+r.nb+' écrous';
+  var c2lab={1:'Épaisseur 2e bride (standard)',2:'Largeur autre bride',3:'Vissage bride taraudée ('+fmt(st.pct)+' % × '+fmt(st.w)+')',4:'Vissage vanne ('+fmt(st.pct)+' % × '+fmt(st.w)+')'}[st.asm];
+  var rows=[['Épaisseur bride C'+r.ck,fmt(r.C)+' mm'],[c2lab,fmt(r.C2)+' mm']];
+  if(r.S>0)rows.push(['Robinetterie en sandwich',fmt(r.S)+' mm']);
+  rows.push(['Joint'+(r.nj>1?'s (2 × '+fmt(r.joint)+')':''),fmt(r.joint*r.nj)+' mm'],['Diamètre de vis',r.vis],['Nombre de '+(tf?'tiges':'vis')+' (par assemblage)',r.nb]);
+  if(!vs)rows.push([tf?'Hauteur écrou A194 Gr.2H (= Ø d)':'Hauteur écrou m (ISO 4032)',fmt(r.h)+' mm'],['Longueur de réserve (3 × pas '+fmt(r.pas)+')',fmt(r.res)+' mm']);
+  rows.push(['Longueur calculée',fmt(r.Lmin)+' mm'],['Longueur recommandée (arrondi '+r.step+' mm sup.)',r.Lcalc+' mm']);
+  if(r.manual)rows.push(['Longueur retenue (modifiée manuellement)',r.L+' mm']);
+  var g='C + '+(st.asm===1?'C':st.asm===2?'l. bride':'vissage')+(r.S>0?' + sandwich':'')+' + '+(r.nj>1?'2 × joint':'joint'),
+      gv=fmt(r.C)+' + '+fmt(r.C2)+(r.S>0?' + '+fmt(r.S):'')+' + '+fmt(r.joint*r.nj);
+  var f=tf?'L = '+g+' + 2×(h écrou + 3×pas) = '+gv+' + 2×('+fmt(r.h)+' + '+fmt(r.res)+') = '+fmt(r.Lmin)+' mm'
+       :vs?'L = '+g+' = '+gv+' = '+fmt(r.Lmin)+' mm'
+       :'L = '+g+' + m + 3×pas = '+gv+' + '+fmt(r.h)+' + '+fmt(r.res)+' = '+fmt(r.Lmin)+' mm';
+  o.innerHTML='<div class="badges" id="badges"><button type="button" class="badge main" id="lenBtn"><small>'+(tf?'Tige filetée B7 + 2 écrous 2H':vs?'Vis seule (pas métrique)':'Vis 8.8 + écrou')+'</small><strong>'+esc(r.label)+'</strong>'+
+    '<span class="edit">'+(r.manual?'✎ Longueur modifiée (calcul : '+r.Lcalc+' mm)':'✎ Toucher pour modifier la longueur')+'</span></button>'+
+    '<div class="badge qty"><small>Quantité par assemblage</small><strong>'+qty+'</strong></div></div>'+
+    '<table class="det">'+rows.map(function(x,i){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('')+'</table><div class="formula">'+f+'</div>';
+  o.querySelector('table.det tr:last-child').className='k';
+  $('lenBtn').addEventListener('click',openLen);
+  cur={r:r,code:c,dn:st.dn,pn:st.pn,joint:st.joint,sand:r.S,asm:st.asm,w:st.asm>1?st.w:0,pct:st.asm>2?st.pct:0,bolt:st.bolt};$('addBtn').disabled=false;
+  $('mbLab').textContent=tf?'Tige':'Vis';$('mbVal').textContent=r.label;$('mbQty').textContent=qty;
+  minibar($('badges'));
+}
+function render(){tiles();lists();result()}
+
+/* mini-bandeau */
+var io=null;
+function setBar(h){$('minibar').classList.toggle('hidden',h)}
+function minibar(el){
+  if(io)io.disconnect();
+  if(!el){setBar(true);return}
+  if(!('IntersectionObserver' in window)){setBar(false);return}
+  var top=document.querySelector('header').offsetHeight;
+  io=new IntersectionObserver(function(es){es.forEach(function(e){setBar(e.intersectionRatio>=0.9)})},
+    {rootMargin:'-'+top+'px 0px 0px 0px',threshold:[0,0.5,0.9,1]});
+  io.observe(el);
+}
+
+$('types').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.dataset.t;
+  if(t===st.t){zoom(D.timg[t],'Type '+t+' — '+B.TYPE_LIB[t]);return}
+  st.t=t;if(B.faces(st.t).indexOf(st.f)<0)st.f='';render()});
+$('faces').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var f=b.dataset.f;
+  if(f===st.f){zoom(D.fimg[f],'Face '+f+' — '+B.FACE_LIB[f]);return}
+  st.f=f;render()});
+$('dn').addEventListener('change',function(e){st.dn=e.target.value;render()});
+$('pn').addEventListener('change',function(e){st.pn=e.target.value;render()});
+$('bolt').addEventListener('change',function(e){st.bolt=+e.target.value||0;render()});
+function num(v){v=parseFloat(String(v).replace(',','.'));return isNaN(v)||v<0?null:v}
+$('sand').addEventListener('input',function(e){st.sand=num(e.target.value)||0;render()});
+$('asm').addEventListener('change',function(e){st.asm=+e.target.value||0;st.pct=st.asm===3?100:30;render()});
+$('w').addEventListener('input',function(e){st.w=num(e.target.value);render()});
+$('pct').addEventListener('input',function(e){st.pct=+e.target.value;render()});
+$('joint').addEventListener('input',function(e){var v=parseFloat(e.target.value.replace(',','.'));st.joint=isNaN(v)||v<0?null:v;render()});
+$('jq').addEventListener('click',function(e){var v=e.target.dataset.v;if(!v)return;st.joint=+v;$('joint').value=fmt(+v);render()});
+$('minibar').addEventListener('click',function(){$('resCard').scrollIntoView({behavior:'smooth'})});
+$('reset').addEventListener('click',function(){
+  var b=$('reset');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
+  setTimeout(function(){b.classList.remove('spin')},520);
+  if(LIST.items.length){$('resetSum').textContent='La liste contient '+LIST.items.length+' ligne'+(LIST.items.length>1?'s':'')+'. Faut-il aussi la vider ?';$('resetModal').hidden=false;return}
+  doReset(false);
+});
+function doReset(clear){$('resetModal').hidden=true;if(clear){LIST.items=[];saveList();renderList()}init();window.scrollTo({top:0,behavior:'smooth'})}
+$('resetKeep').addEventListener('click',function(){doReset(false)});
+$('resetClear').addEventListener('click',function(){doReset(true)});
+$('resetCancel').addEventListener('click',function(){$('resetModal').hidden=true});
+/* ---------- longueur manuelle ---------- */
+function openLen(){
+  if(!cur)return;var r=cur.r,tf=cur.bolt===2;
+  $('lenTitle').textContent='Longueur '+(tf?'de la tige filetée':'de la vis');
+  $('lenSum').innerHTML='Longueur calculée <b>'+fmt(r.Lmin)+' mm</b> · recommandée <b>'+r.Lcalc+' mm</b>';
+  $('lenIn').value=r.L;lenCheck();$('lenModal').hidden=false;
+}
+function lenVal(){var v=parseFloat($('lenIn').value.replace(',','.'));return isNaN(v)?null:v}
+function lenCheck(){var v=lenVal(),r=cur&&cur.r;
+  $('lenWarn').textContent=!(v>0)?'Saisissez une longueur.':v<r.Lmin?'⚠ Plus courte que la longueur calculée ('+fmt(r.Lmin)+' mm).':'';
+  $('lenOk').disabled=!(v>0);}
+$('lenIn').addEventListener('input',lenCheck);
+$('lenMinus').addEventListener('click',function(){var v=lenVal()||0;$('lenIn').value=Math.max(5,Math.ceil(v/5)*5-5);lenCheck()});
+$('lenPlus').addEventListener('click',function(){var v=lenVal()||0;$('lenIn').value=Math.floor(v/5)*5+5;lenCheck()});
+$('lenOk').addEventListener('click',function(){var v=lenVal();if(!(v>0))return;st.Lman=v;$('lenModal').hidden=true;render();toast('Longueur retenue : '+fmt(v)+' mm')});
+$('lenReset').addEventListener('click',function(){st.Lman=null;$('lenModal').hidden=true;render()});
+$('lenCancel').addEventListener('click',function(){$('lenModal').hidden=true});
+$('lenModal').addEventListener('click',function(e){if(e.target===$('lenModal'))$('lenModal').hidden=true});
+
+/* ---------- zoom ---------- */
+function zoom(src,cap){$('zoomImg').src=src;$('zoomCap').textContent=cap;$('zoom').hidden=false}
+$('zoom').addEventListener('click',function(){$('zoom').hidden=true});
+
+/* ---------- liste ---------- */
+var CATS=['Jeux de brides','Vannes','Clapets','Robinetterie à brides'], KEY='mtsBoulListe', LIST;
+try{LIST=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!LIST||!LIST.items)LIST={cats:[],items:[],last:''};
+/* ancienne catégorie renommée */
+LIST.items.forEach(function(i){if(i.cat==='Compteurs')i.cat='Robinetterie à brides'});
+LIST.cats=LIST.cats.filter(function(c){return c!=='Compteurs'});
+var editIdx=null;
+function autoCat(c){var a=c.asm||1;return a===1?(c.sand>0?'Clapets':'Jeux de brides'):a===2?'Robinetterie à brides':'Vannes'}
+function saveList(){try{localStorage.setItem(KEY,JSON.stringify(LIST))}catch(e){}}
+function allCats(){return CATS.concat(LIST.cats.filter(function(c){return CATS.indexOf(c)<0}))}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2200)}
+function nbTot(it){return it.nb*it.nass}
+function asmTxt(it){var a=it.asm||1,t=a===2?' · autre bride '+fmt(it.w)+' mm':a===3?' · bride taraudée '+fmt(it.w)+' mm ('+fmt(it.pct)+' %)':a===4?' · vanne '+fmt(it.w)+' mm ('+fmt(it.pct)+' %)':'';
+  return t+(it.sand>0?' · sandwich '+fmt(it.sand)+' mm':'')+(it.manual?' · ✎ longueur modifiée (calcul '+it.manual+' mm)':'')+(it.bolt===3?' · vis seule':'')}
+function renderList(){
+  var its=LIST.items, el=$('list');
+  $('listActions').style.display=its.length?'flex':'none';
+  $('listCount').textContent=its.length?its.length+' ligne'+(its.length>1?'s':''):'';
+  if(!its.length){el.innerHTML='<p class="invite">Aucune ligne. Calculez une boulonnerie puis « Ajouter à la liste ».</p>';return}
+  el.innerHTML=allCats().filter(function(c){return its.some(function(i){return i.cat===c})}).map(function(c){
+    var g=its.map(function(it,i){return [it,i]}).filter(function(x){return x[0].cat===c});
+    var tot=g.reduce(function(s,x){return s+nbTot(x[0])},0);
+    return '<div class="grp"><h3><span>'+esc(c)+'</span><span>'+tot+' vis/TF</span></h3>'+g.map(function(x){var it=x[0];
+      return '<div class="item"><button type="button" class="it-edit" data-edit="'+x[1]+'" aria-label="Modifier la ligne"><span class="l"><b>'+esc(it.label)+'</b><span>'+it.type+' · DN'+it.dn+' · '+it.pn+' · joint '+fmt(it.joint)+' mm'+asmTxt(it)+'</span></span>'+
+        '<span class="q"><b>'+nbTot(it)+'</b>'+it.nb+' × '+it.nass+' ass. <span class="pen">✎</span></span></button><button type="button" class="del" data-del="'+x[1]+'" aria-label="Supprimer">✕</button></div>'}).join('')+'</div>';
+  }).join('');
+}
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('[data-del]');if(b){LIST.items.splice(+b.dataset.del,1);saveList();renderList();return}
+  var ed=e.target.closest('[data-edit]');if(!ed)return;
+  editIdx=+ed.dataset.edit;var it=LIST.items[editIdx];
+  $('addTitle').textContent='Modifier la ligne';$('addOk').textContent='Enregistrer';
+  $('addSum').innerHTML='<b>'+esc(it.label)+'</b> · '+it.type+' · DN'+it.dn+' · '+it.pn+' · '+it.nb+' '+(it.bolt===2?'tiges':'vis')+' / assemblage'+asmTxt(it);
+  fillCats(it.cat);$('nbAss').value=it.nass;$('addErr').textContent='';$('addModal').hidden=false;
+});
+function fillCats(sel){
+  $('cat').innerHTML=allCats().map(function(c){return '<option'+(c===sel?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'<option value="__new">＋ Autre catégorie…</option>';
+  $('newCatBox').hidden=true;$('newCat').value='';
+}
+$('cat').addEventListener('change',function(){var n=$('cat').value==='__new';$('newCatBox').hidden=!n;if(n)$('newCat').focus()});
+$('addBtn').addEventListener('click',function(){
+  if(!cur)return;editIdx=null;
+  $('addTitle').textContent='Ajouter à la liste';$('addOk').textContent='Ajouter';
+  $('addSum').innerHTML='<b>'+esc(cur.r.label)+'</b> · '+cur.code+' · DN'+cur.dn+' · '+cur.pn+' · '+cur.r.nb+' '+(cur.bolt===2?'tiges':'vis')+' / assemblage'+asmTxt(cur);
+  fillCats(autoCat(cur));
+  $('nbAss').value='';$('addErr').textContent='';$('addModal').hidden=false;
+});
+$('addCancel').addEventListener('click',function(){$('addModal').hidden=true});
+$('addModal').addEventListener('click',function(e){if(e.target===$('addModal'))$('addModal').hidden=true});
+$('addOk').addEventListener('click',function(){
+  var cat=$('cat').value==='__new'?$('newCat').value.trim():$('cat').value;
+  var n=parseInt($('nbAss').value,10);
+  if(!cat){$('addErr').textContent='Indiquez le nom de la catégorie.';return}
+  if(!(n>=1)){$('addErr').textContent="Indiquez un nombre d'assemblages (1 ou plus).";return}
+  var ex=allCats().filter(function(c){return c.toLowerCase()===cat.toLowerCase()})[0];
+  if(ex)cat=ex;else LIST.cats.push(cat);
+  if(editIdx!==null){
+    var e0=LIST.items[editIdx];e0.cat=cat;e0.nass=n;
+    var dup=LIST.items.filter(function(x,i){return i!==editIdx&&['cat','type','dn','pn','joint','sand','asm','w','pct','bolt','label'].every(function(k){return (x[k]||0)===(e0[k]||0)})})[0];
+    if(dup){dup.nass+=e0.nass;LIST.items.splice(editIdx,1)}
+    editIdx=null;saveList();renderList();$('addModal').hidden=true;toast('Ligne modifiée → '+cat);return;
+  }
+  var r=cur.r;
+  var it={cat:cat,type:cur.code,dn:cur.dn,pn:cur.pn,joint:cur.joint,sand:cur.sand,asm:cur.asm,w:cur.w,pct:cur.pct,bolt:cur.bolt,C:r.C,h:r.h,res:r.res,Lmin:Math.round(r.Lmin*100)/100,label:r.label,manual:r.manual?r.Lcalc:0,nb:r.nb,nass:n};
+  var same=LIST.items.filter(function(x){return ['cat','type','dn','pn','joint','sand','asm','w','pct','bolt','label'].every(function(k){return (x[k]||0)===(it[k]||0)})})[0];
+  if(same)same.nass+=n;else LIST.items.push(it);
+  LIST.last=cat;saveList();renderList();$('addModal').hidden=true;
+  toast(n+' assemblage'+(n>1?'s':'')+' ajouté'+(n>1?'s':'')+' → '+cat);
+});
+$('clearBtn').addEventListener('click',function(){$('clearModal').hidden=false});
+$('clearCancel').addEventListener('click',function(){$('clearModal').hidden=true});
+$('clearOk').addEventListener('click',function(){LIST.items=[];saveList();renderList();$('clearModal').hidden=true});
+
+/* ---------- export Excel ---------- */
+function exportXlsx(){
+  var d=new Date(),p=function(n){return (n<10?'0':'')+n},ds=p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear();
+  var H=['Catégorie','DN','PN','Cx','Hauteur écrou','Longueur de réserve','Longueur calculée','Vis ou tige filetée','nb / assemblage',"nb d'assemblages",'Nb vis ou TF'];
+  var rows=[[{v:'Liste de boulonnerie — brides EN 1092-1',s:4}],[{v:'Édité le '+ds+' · MTS',s:7}],[],H.map(function(h){return {v:h,s:1}})];
+  var merges=[],recap={},order=[],BT={1:'Vis + écrou',2:'TF + 2 écrous',3:'Vis seule'},NUT={1:1,2:2,3:0};
+  allCats().forEach(function(c){
+    var g=LIST.items.filter(function(i){return i.cat===c});if(!g.length)return;var tot=0,first=rows.length+1;
+    g.forEach(function(it){var n=nbTot(it),R=rows.length+1,bt=BT[it.bolt]||BT[1],vs=it.bolt===3;tot+=n;
+      rows.push([{v:c,s:2},{v:'DN'+it.dn,s:2},{v:it.pn,s:2},{v:it.C,s:2},{v:vs?'':it.h,s:2},{v:vs?'':it.res,s:2},{v:it.Lmin,s:5},{v:it.label,s:2},{v:it.nb,s:2},{v:it.nass,s:2},{f:'I'+R+'*J'+R,v:n,s:2},{v:bt}]);
+      var k=it.label+'|'+bt;if(!recap[k]){recap[k]={l:it.label,bt:bt,nut:it.bolt in NUT?NUT[it.bolt]:1,q:0};order.push(k)}recap[k].q+=n;});
+    var r=rows.length+1;merges.push('A'+r+':J'+r);
+    rows.push([{v:'Total '+c,s:3}].concat([2,3,4,5,6,7,8,9,10].map(function(){return {v:'',s:3}})).concat([{f:'SUM(K'+first+':K'+(r-1)+')',v:tot,s:6}]));
+  });
+  var r2=[[{v:'Récapitulatif boulonnerie',s:4}],[{v:'Édité le '+ds+' · Vis 8.8 / écrous ISO 4032 · Tiges ASTM A193 B7 / écrous A194 Gr.2H',s:7}],[],
+    ['Désignation','Boulonnerie','Quantité vis / TF','Écrous'].map(function(h){return {v:h,s:1}})],tq=0,te=0;
+  order.sort(function(a,b){var x=a.match(/M(\d+)×(\d+)/),y=b.match(/M(\d+)×(\d+)/);return (x[1]-y[1])||(x[2]-y[2])||a.localeCompare(b)});
+  order.forEach(function(k){var e=recap[k],R=r2.length+1;tq+=e.q;te+=e.q*e.nut;
+    r2.push([{v:e.l,s:2},{v:e.bt,s:2},{f:'SUMIFS(Liste!K:K,Liste!H:H,A'+R+',Liste!L:L,B'+R+')',v:e.q,s:2},{f:'C'+R+'*'+e.nut,v:e.q*e.nut,s:2}])});
+  var RT=r2.length+1;
+  r2.push([{v:'Total',s:3},{v:'',s:3},{f:'SUM(C5:C'+(RT-1)+')',v:tq,s:6},{f:'SUM(D5:D'+(RT-1)+')',v:te,s:6}]);
+  var bytes=MiniXlsx.build([
+    {name:'Liste',cols:[18,10,9,7,10,11,11,18,12,14,12,{w:14,hidden:true}],rows:rows,freeze:4,merges:merges,heights:{0:24,3:32}},
+    {name:'Récapitulatif',cols:[22,16,18,12],rows:r2,freeze:4,heights:{0:24,3:20}}]);
+  var name='Liste_boulonnerie_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.xlsx',
+      mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  if(window.Android&&window.Android.saveFile){
+    var bin='';for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+    window.Android.saveFile(name,btoa(bin),mime);return;
+  }
+  var blob=new Blob([bytes],{type:mime});
+  try{var f=new File([blob],name,{type:mime});
+    if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){navigator.share({files:[f],title:name}).catch(function(){});return}
+  }catch(e){}
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);toast('Fichier Excel téléchargé');
+}
+window.exportXlsx=exportXlsx;
+$('exportBtn').addEventListener('click',exportXlsx);
+window.onBack=function(){var o=['zoom','addModal','clearModal','resetModal','lenModal'].filter(function(id){return !$(id).hidden});if(o.length){o.forEach(function(id){$(id).hidden=true});return true}return false};
+
+$('assy').src=D.assy;
+init();renderList();
+if('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>

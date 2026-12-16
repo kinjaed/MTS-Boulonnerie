@@ -1,0 +1,10 @@
+MTS Boulonnerie - version iPhone (application web installable)
+
+1. Héberger ces fichiers en HTTPS, par exemple GitHub Pages :
+   dépôt public > déposer tous les fichiers à la racine > Settings > Pages > branche main.
+2. Sur l'iPhone, ouvrir l'adresse dans Safari.
+3. Bouton Partager > « Sur l'écran d'accueil ».
+L'application fonctionne ensuite hors ligne.
+
+Mise à jour : remplacer les fichiers ET changer "boulonnerie-v1" en "boulonnerie-v2"
+(puis v3...) dans sw.js, sinon les iPhone garderont l'ancienne version.
